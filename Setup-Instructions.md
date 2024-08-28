@@ -1,4 +1,4 @@
-## Installation
+## Setup of runtime environment
 This code base was developed within the context of an Anaconda 3 conda environment named
 **ebop_maven**. This environment supports Python 3.9+, TensorFlow, Keras, lightkurve, astropy
 and any further libraries upon which the code is dependent. To set up the ebop_maven conda
@@ -20,7 +20,7 @@ variable is used by ebop_maven to be locate the executable at runtime and is set
 in the ebop_maven conda env. This may require updating to match the location where JKTEBOP has
 been set up.
 
-#### Alternative, venv installation
+#### Alternative, venv setup
 If you prefer not to use a conda environment, the following venv setup works although I haven't
 tested it as thoroughly. Again, from this directory run the following to create and activate the
 .ebop_maven env;
@@ -44,11 +44,13 @@ much "work in progress" and subject to change.  Simply run:
 $ pip install git+https://github.com/SteveOv/ebop_maven
 ```
 This will install the Estimator class, a pre-built default model and the required support
-libraries (basically anything within the ebop_maven subdirectory). The code used in the following steps for training and testing models is not installed.
+libraries (basically anything within the ebop_maven subdirectory). This supports the use
+of the Estimator with the default model within a client application. The code used in the
+following steps for training and testing models is not installed.
 
-## Usage
+## Generation of training and testing datasets
 
-#### Generation of training and testing datasets
+#### The formal training dataset
 To generate the datasets which will be used to train and test the machine learning model, first run
 ```sh
 $ python3 make_training_dataset.py
@@ -57,6 +59,7 @@ to generate the the **formal-training-dataset-250k**. This is a synthetic traini
 by randomly sampling distributions of JKTEBOP model parameters across its entire parameter space.
 It generates 250,000 instances split 80:20 between training and validation sets.
 
+#### The synthetic MIST/TESS test dataset
 Next run
 ```sh
 $ python3 make_synthetic_test_dataset.py
@@ -73,6 +76,7 @@ which are not distributed as part of this GitHub repo. You will need to download
 pre-built model grid by following the instructions in
 [readme.txt](traininglib/data/mist/MIST_v1.2_vvcrit0.4_basic_isos/readme.txt). 
 
+#### The formal test dataset of real systems
 Finally run
 ```sh
 $ python3 make_formal_test_dataset.py
@@ -86,7 +90,7 @@ information for each.
 
 These steps will take roughly one to two hours on a moderately powerful system, with the resulting datasets taking up ~10 GB of disk space under the `./datasets/` directory.
 
-#### Training and testing the machine learning model
+## Training and testing the machine learning model
 The default machine learning model can be built and tested by running the following:
 ```sh
 $ python3 make_trained_cnn_model.py
