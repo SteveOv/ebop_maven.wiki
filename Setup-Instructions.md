@@ -12,7 +12,7 @@ Use the following command;
 ```sh
 $ conda activate ebop_maven
 ```
-##### JKTEBOP
+#### JKTEBOP
 These codes have a dependency on the JKTEBOP tool for generating and fitting lightcurves. The
 installation media and build instructions can be found
 [here](https://www.astro.keele.ac.uk/jkt/codes/jktebop.html). The `JKTEBOP_DIR` environment
