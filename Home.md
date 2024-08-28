@@ -1,3 +1,3 @@
 Welcome to the EBOP MAVEN wiki!
 
-[Setup Instructions](../setup-instructions)
+[Setup Instructions](./setup-instructions)
