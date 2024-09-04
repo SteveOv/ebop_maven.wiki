@@ -101,13 +101,15 @@ $e\sin{\omega}$ and $b_P$ labels. Once trained it is evaluated on the
 **synthetic-mist-tess-dataset** before a final evaluation on the real systems of
 the **formal-test-dataset**.
 
-> By default CUDA cores are disabled so that training and testing is repeatable. In this 
-> configuration the process above takes about an hour and a half on my laptop with an 8 core
-> 11th gen Intel i7 CPU. If you have them, CUDA cores can be enabled by setting the
-> `ENFORCE_REPEATABILITY` const to False to give a significant reduction in training time.
+> By default CUDA cores are disabled so that training and testing is repeatable. 
+> This is achieved by setting CUDA_VISIBLE_DEVICES to -1 in environment.yaml used to create
+> the ebop_maven conda environment. In this configuration the process above takes about
+> one and a half hours on my laptop with an 8 core 11th gen Intel i7 CPU. If you wish to use
+> CUDA cores then you will need to change this setting.
 >
 > Note: there are recorded incidents where TensorFlow v2.16.1 does not "see" installed GPUs
-> (me, for one) and under these circumstances the above change may have no effect.
+> (me, for one) and under these circumstances the above change may have no effect. This
+> issue appears to be resolved with v2.17.
 
 The compiled and trained model will be saved to the 
 `./drop/training/cnn-new-ext0-4096-0.75-250k/default-model.keras` file.
