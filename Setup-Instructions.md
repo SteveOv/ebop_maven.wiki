@@ -108,8 +108,8 @@ the **formal-test-dataset**.
 > CUDA cores then you will need to change this setting.
 >
 > Note: there are recorded incidents where TensorFlow v2.16.1 does not "see" installed GPUs
-> (me, for one) and under these circumstances the above change may have no effect. This
-> issue appears to be resolved with v2.17.
+> (me, for one) and under these circumstances the above change may have no effect. This issue
+> appears to be resolved with v2.17 (however this version leads to changed training result).
 
 The compiled and trained model will be saved to the 
 `./drop/training/cnn-new-ext0-4096-0.75-250k/default-model.keras` file.
