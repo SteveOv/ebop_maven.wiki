@@ -112,8 +112,8 @@ the **formal-test-dataset**.
 > appears to be resolved with v2.17 (however this version leads to changed training result).
 
 The compiled and trained model will be saved to the 
-`./drop/training/cnn-new-ext0-4096-0.75-250k/default-model.keras` file.
-Plots of the learning curves and the model structure are written to the `plots` sub-directory.
+`./drop/training/cnn-new-ext0-bp-4096-none-250k/default-model.keras` file.
+Plots of the learning curves and the model structure are written to a `plots` sub-directory.
 
 A detailed evaluation of any models can be invoked with the following command:
 ```sh
