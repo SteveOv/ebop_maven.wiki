@@ -64,6 +64,8 @@ of the Estimator with the default model within a client application. The code us
 following steps for training and testing models is not installed.
 
 ## Generation of training and testing datasets
+These steps will take roughly two hours on a moderately powerful system, with the
+resulting datasets taking up ~8.5 GB of disk space within the `./datasets/` directory.
 
 #### The formal training dataset
 To generate the datasets which will be used to train and test the machine learning model, 
@@ -72,7 +74,7 @@ first open a terminal at the local root of the repo then run;
 $ python3 make_training_dataset.py
 ```
 This will generate the the **formal-training-dataset-500k** and save it within the
-./datasets/ directory. This is a synthetic training dataset built by randomly sampling
+`./datasets/` directory. This is a synthetic training dataset built by randomly sampling
 distributions of JKTEBOP model parameters across its entire parameter space. It
 generates 500,000 instances split 80:20 between training and validation sets.
 
@@ -83,11 +85,11 @@ which are not distributed as part of this GitHub repo. You will need to download
 pre-built model grid by following the instructions in
 [readme.txt](../blob/main/traininglib/data/mist/MIST_v1.2_vvcrit0.4_basic_isos/readme.txt). 
 
-Next run;
+With the isochrones set up, next run;
 ```sh
 $ python3 make_synthetic_test_dataset.py
 ```
-to build the **synthetic-mist-tess-dataset** and save it within the ./datasets/ directory.
+to build the **synthetic-mist-tess-dataset** and save it within the `./datasets/` directory.
 This is the full dataset of synthetic light-curves generated from physically plausible systems
 based on MIST stellar models and the TESS photometric bandpass. It generates 20,000 randomly
 oriented instances based on an initial random selection of metallicity, age and initial masses
@@ -104,10 +106,7 @@ These are set of real, well-characterized systems from
 light curves, suitability for fitting with JKTEBOP and a published characterization from which
 parameters may be taken as labels. The chosen systems are configured in the file
 `./config/formal-test-dataset.json` which contains the search criteria, labels and supplementary
-information for each. 
-
-These steps will take roughly two hours on a moderately powerful system, with the
-resulting datasets taking up ~8.5 GB of disk space within the `./datasets/` directory.
+information for each.
 
 ## Training and testing the machine learning model
 The default machine learning model can be built and tested by running the following command
