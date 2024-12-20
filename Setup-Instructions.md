@@ -2,7 +2,7 @@
 This code base was developed within the context of a Python3 virtual environment which
 supports Python 3.9+, Scikit-Learn, TensorFlow, Keras, lightkurve, astropy and any
 further libraries upon which the code is dependent. The dependencies are documented in
-the [requirements.txt](requirements.txt) file.
+the [requirements.txt](../blob/main/requirements.txt) file.
 
 Having first cloned this GitHub repo, open a Terminal at the root of the local repo
 and run the following commands. First to create and activate the venv;
@@ -81,7 +81,7 @@ The module to generating the test dataset depends on
 [MIST isochrone files](http://waps.cfa.harvard.edu/MIST/data/tarballs_v1.2/MIST_v1.2_vvcrit0.4_basic_isos.txz)
 which are not distributed as part of this GitHub repo. You will need to download and extract a
 pre-built model grid by following the instructions in
-[readme.txt](traininglib/data/mist/MIST_v1.2_vvcrit0.4_basic_isos/readme.txt). 
+[readme.txt](../blob/main/traininglib/data/mist/MIST_v1.2_vvcrit0.4_basic_isos/readme.txt). 
 
 Next run;
 ```sh
