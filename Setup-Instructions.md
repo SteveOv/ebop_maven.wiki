@@ -69,7 +69,7 @@ resulting datasets taking up ~8.5 GB of disk space within the `./datasets/` dire
 
 #### The formal training dataset
 To generate the datasets which will be used to train and test the machine learning model, 
-first open a terminal at the local root of the repo then run;
+first open a terminal at the local root of the repo then run (within the context of the venv);
 ```sh
 $ python3 make_training_dataset.py
 ```
@@ -85,7 +85,7 @@ which are not distributed as part of this GitHub repo. You will need to download
 pre-built model grid by following the instructions in
 [readme.txt](../blob/main/traininglib/data/mist/MIST_v1.2_vvcrit0.4_basic_isos/readme.txt). 
 
-With the isochrones set up, next run;
+With the isochrones set up, next run (within the context of the venv);
 ```sh
 $ python3 make_synthetic_test_dataset.py
 ```
@@ -96,7 +96,7 @@ oriented instances based on an initial random selection of metallicity, age and 
 supplemented with lookups of stellar parameters in the isochrones.
 
 #### The formal test dataset of real systems
-Finally run;
+Finally run (within the context of the venv);
 ```sh
 $ python3 make_formal_test_dataset.py
 ```
@@ -110,7 +110,7 @@ information for each.
 
 ## Training and testing the machine learning model
 The default machine learning model can be built and tested by running the following command
-from the root of the local repo:
+(within the context of the venv) from the root of the local repo:
 ```sh
 $ python3 make_trained_cnn_model.py
 ```
@@ -137,7 +137,8 @@ The newly compiled and trained model will be saved to the
 accompanying log file. Plots of the learning curves and the model structure are written
 to a `plots` sub-directory.
 
-A detailed evaluation of any models can be invoked with the following command;
+A detailed evaluation of any models can be invoked with the following command
+(within the context of the venv);
 ```sh
 $ python3 model_testing.py [model_files ...]
 ```
@@ -155,7 +156,14 @@ the `./drop/training/published/testing/` directory.
 This is a jupyter notebook which can be used to download, predict and fit any target
 system selected from the **formal-test-dataset** against the pre-built default-model within
 the `./ebop_maven/data/estimator` directory or any model found within `./drop/training/`.
-It can be run with:
+It can be run with (within the context of the venv):
 ```sh
 $ jupyter notebook model_interactive_tester.ipynb
+```
+
+A second jupyter notebook called  quick_fit allows fitting against any target but requires
+the user to supply detailed configuration of the search criteria and pre-processng required.
+By default this is set configured to fit ZZ Boo. 
+```sh
+$ jupyter notebook quick_fit.ipynb
 ```
