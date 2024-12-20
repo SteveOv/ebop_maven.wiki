@@ -102,7 +102,7 @@ $ python3 make_formal_test_dataset.py
 ```
 to build the **formal-test-dataset** and save it within the ./datasets/ directory.
 These are set of real, well-characterized systems from
-[DEBCAT](https://www.astro.keele.ac.uk/jkt/debcat/) selected on the availability of _TESS_
+[DEBCat](https://www.astro.keele.ac.uk/jkt/debcat/) selected on the availability of TESS
 light curves, suitability for fitting with JKTEBOP and a published characterization from which
 parameters may be taken as labels. The chosen systems are configured in the file
 `./config/formal-test-dataset.json` which contains the search criteria, labels and supplementary
