@@ -64,7 +64,7 @@ of the Estimator with the default model within a client application. The code us
 following steps for training and testing models is not installed.
 
 ## Generation of training and testing datasets
-These steps will take roughly two hours on a moderately powerful system, with the
+These steps will take roughly six hours on a moderately powerful system, with the
 resulting datasets taking up ~8.5 GB of disk space within the `./datasets/` directory.
 
 #### The formal training dataset
@@ -76,7 +76,7 @@ $ python3 make_training_dataset.py
 This will generate the the **formal-training-dataset-500k** and save it within the
 `./datasets/` directory. This is a synthetic training dataset built by randomly sampling
 distributions of JKTEBOP model parameters across its entire parameter space. It
-generates 500,000 instances split 80:20 between training and validation sets.
+generates 500,000 instances split 80:10:10 between training, validation and test sets.
 
 #### The synthetic MIST/TESS test dataset
 The module to generating the test dataset depends on
@@ -133,7 +133,7 @@ the **formal-test-dataset**.
 > is resolved with v2.17 which is the version used to produce the published results.
 
 The newly compiled and trained model will be saved to the 
-`./drop/training/cnn-new-ext0-bp-4096-none-500k/default-model.keras` file with an
+`./drop/training/cnn-rev1-ext0-bp-4096-none-500k/default-model.keras` file with an
 accompanying log file. Plots of the learning curves and the model structure are written
 to a `plots` sub-directory.
 
